@@ -171,14 +171,13 @@ pytest ui_test  --html=report/ui_report.html  --self-contained-html
 
 ---
 
-## 九、亮点小结
+## 九、项目实践总结
 
-- 从零搭建 **pytest 驱动的接口 + UI 双栈** 自动化工程，接口侧以 `ApiClient` 分层封装。
-- 用 **fixture** 统一管理认证头、浏览器生命周期与登录态，`admin` 重置实现**数据隔离**。
-- 参数化复用异常输入；显式等待 + 内容等待替代 `sleep`。
-- 断言遵循**最小充分**与**无副作用**原则，规避假绿（如识别出 Selenium `is_disabled()` 空实现，改用 `is_enabled()`）。
-- 用 `xfail(strict)` **钉住已确认缺陷**，形成缺陷生命周期闭环。
-- 接入 **pytest-html** 生成可视化报告，接口 / UI 分档输出。
+- 使用 Requests + Pytest 完成接口自动化测试，使用 Selenium + Pytest 完成 Web UI 自动化测试。
+- 通过 ApiClient 封装接口请求，使用 Fixture 管理测试前置条件、登录状态和测试数据。
+- 使用参数化覆盖多种异常输入，通过显式等待提高 UI 自动化脚本的稳定性。
+- 测试过程中发现并记录 5 个后端缺陷，使用 xfail 标记已确认的问题用例。
+- 使用 pytest-html 生成 HTML 测试报告，便于查看测试执行结果。
 
 ---
 
